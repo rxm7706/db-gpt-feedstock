@@ -164,6 +164,11 @@ outputs:
           python_version:
             - ${{ python_min }}.*
             - "*"
+      - python:
+          imports:
+            - dbgpt_client
+          pip_check: true
+          python_version:
             - 3.14.*
       - script:
           - python -c "import sqlalchemy as sa; ver = sa.__version__; parts = tuple(int(x) for x in ver.split('.')[:3]); assert parts >= (2, 0, 25), f'need sqlalchemy >=2.0.25, got {ver}'; import dbgpt_client; print('dbgpt_client + sqlalchemy', ver, 'OK')"
@@ -440,7 +445,6 @@ outputs:
         - aiofiles
         - httpx >=0.24.0  # tighter pin than dbgpt-client's unversioned httpx
         - pyparsing
-        - sqlglot >=26.13.2,<27
     tests:
       - python:
           imports:
